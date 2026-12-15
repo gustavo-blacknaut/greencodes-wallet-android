@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import labs.greencodes.wallet.model.MainTab
 import labs.greencodes.wallet.model.OnboardingStep
 import labs.greencodes.wallet.ui.WalletViewModel
@@ -74,16 +75,16 @@ class MainActivity : ComponentActivity() {
 
 private data class NavItem(
     val tab: MainTab,
-    val label: String,
+    val labelRes: Int,
     val icon: ImageVector
 )
 
 private val NAV_ITEMS = listOf(
-    NavItem(MainTab.PORTFOLIO, "Portfólio", Icons.Rounded.AccountBalanceWallet),
-    NavItem(MainTab.SEND, "Enviar", Icons.Rounded.ArrowUpward),
-    NavItem(MainTab.RECEIVE, "Receber", Icons.Rounded.ArrowDownward),
-    NavItem(MainTab.HISTORY, "Histórico", Icons.Rounded.History),
-    NavItem(MainTab.SETTINGS, "Ajustes", Icons.Rounded.Settings)
+    NavItem(MainTab.PORTFOLIO, R.string.nav_portfolio, Icons.Rounded.AccountBalanceWallet),
+    NavItem(MainTab.SEND, R.string.nav_send, Icons.Rounded.ArrowUpward),
+    NavItem(MainTab.RECEIVE, R.string.nav_receive, Icons.Rounded.ArrowDownward),
+    NavItem(MainTab.HISTORY, R.string.nav_history, Icons.Rounded.History),
+    NavItem(MainTab.SETTINGS, R.string.nav_settings, Icons.Rounded.Settings)
 )
 
 @Composable
@@ -120,11 +121,12 @@ fun GreenCodesWalletApp(viewModel: WalletViewModel) {
             NavigationBar(containerColor = SurfaceDark) {
                 NAV_ITEMS.forEach { item ->
                     val selected = state.activeTab == item.tab
+                    val label = stringResource(item.labelRes)
                     NavigationBarItem(
                         selected = selected,
                         onClick = { viewModel.selectTab(item.tab) },
-                        icon = { Icon(item.icon, contentDescription = item.label) },
-                        label = { Text(item.label) },
+                        icon = { Icon(item.icon, contentDescription = label) },
+                        label = { Text(label) },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = GreenAccent,
                             selectedTextColor = GreenAccent,
