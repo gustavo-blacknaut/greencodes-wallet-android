@@ -1,0 +1,3 @@
+-keep class labs.greencodes.wallet.model.** { *; }
+-keepclassmembers class labs.greencodes.wallet.model.** { *; }
+-dontwarn org.bouncycastle.**
